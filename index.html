@@ -237,7 +237,9 @@ const kbju=n=>n?kc(n)+" · "+(lang==="ru"?`Б ${fmtN(n[1])} · Ж ${fmtN(n[2])} 
 function kcalOf(it){if(it.vn)return"≈"+it.vn[0][0]+"–"+it.vn[it.vn.length-1][0]+" "+(lang==="ru"?"ккал":"kcal");return kc(it.n)}
 const wk=it=>[weightOf(it),kcalOf(it)].filter(Boolean).join(" · ");
 function weightOf(it){return it.v?unit(it.v.map(x=>x[0].replace(/ мл/,"")).join(" / ")+" мл"):unit(it.w)}
-function kitchenOpen(){const h=+new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Europe/Minsk"}).format(new Date());return h>=10&&h<21}
+// Ограничение по часам кухни: true — включено, false — выключено на время тестирования
+const KITCHEN_HOURS=false;
+function kitchenOpen(){if(!KITCHEN_HOURS)return true;const h=+new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Europe/Minsk"}).format(new Date());return h>=10&&h<21}
 function matches(it,q){return !q||(it.ru.join(" ")+" "+it.en.join(" ")).toLowerCase().includes(q)}
 function stepper(k,off,big){const n=qty(k),t=UI[lang];
  if(off)return"";
