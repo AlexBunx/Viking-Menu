@@ -468,7 +468,8 @@
 ],
 "compact": true
 }
-]
+],
+"steps": true
 },
 {
 "id": "main",
