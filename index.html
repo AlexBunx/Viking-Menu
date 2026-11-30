@@ -108,6 +108,7 @@ section h2{font-size:36px;letter-spacing:.01em}
 .vars small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .vars .price{font-size:20px}
 .nutri{font-size:13px;line-height:1.5}.nutri b{color:var(--ink);font-weight:500;font-size:15px}
+.closed{margin:12px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;color:var(--ink);font-size:14px;line-height:1.45;background:rgba(233,199,123,.08)}
 .empty{text-align:center;color:var(--mute);padding:40px 0;display:none}
 
 .sheet{position:fixed;inset:0;z-index:20;display:none}
@@ -213,9 +214,9 @@ body.hascart{padding-bottom:84px}
 {
 const UI={
  ru:{tag:"Кафе · бар · кофе",hours:"Пн–Вс 10:00–23:00",kitchen:"Кухня до 21:00",kitchenOff:"Кухня закрыта до 10:00",q:"Найти блюдо или напиток",empty:"Ничего не нашлось",addrH:"Адрес",addr:"Минск, ул. Карла Маркса, 21",addrShort:"Карла Маркса, 21",hoursH:"Часы работы",hoursF:"Каждый день 10:00–23:00<br>Кухня до 21:00",bookH:"Бронь столика",book:"Напишите нам в директ Instagram",demo:"Демо-версия. Цены в белорусских рублях. Актуальные цены и наличие уточняйте у персонала.",hint:"Нажмите «+», чтобы добавить в заказ, а затем покажите заказ официанту.",hintOff:"Кухня уже закрыта — это блюдо можно заказать завтра с 10:00.",cur:"BYN",ask:"цена у бариста",load:"Не удалось загрузить меню. Обновите страницу.",
-  my:"Мой заказ",pos:n=>n+" "+(n%10==1&&n%100!=11?"позиция":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"позиции":"позиций"),show:"Покажите этот экран официанту",total:"Итого",extra:"+ позиции с ценой у бариста",clear:"Очистить заказ",sure:"Точно очистить?",emptyCart:"Заказ пуст. Нажмите «+» у блюда или напитка.",add:"Добавить",less:"Убрать",back:"К меню",closedNote:"Кухня закрыта — блюда кухни можно будет заказать с 10:00.",approx:"КБЖУ на порцию — примерный расчёт, не лабораторные данные.",approxShort:"примерно"},
+  my:"Мой заказ",pos:n=>n+" "+(n%10==1&&n%100!=11?"позиция":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"позиции":"позиций"),show:"Покажите этот экран официанту",total:"Итого",extra:"+ позиции с ценой у бариста",clear:"Очистить заказ",sure:"Точно очистить?",emptyCart:"Заказ пуст. Нажмите «+» у блюда или напитка.",add:"Добавить",less:"Убрать",back:"К меню",closedNote:"Кухня закрыта — блюда кухни можно будет заказать с 10:00.",approx:"КБЖУ на порцию — примерный расчёт, не лабораторные данные.",approxShort:"примерно",secClosed:"Кухня сейчас закрыта: она работает с 10:00 до 21:00 по Минску. Блюда можно посмотреть, а заказать — когда кухня откроется. Кофе и напитки доступны."},
  en:{tag:"Cafe · bar · coffee",hours:"Daily 10:00–23:00",kitchen:"Kitchen until 21:00",kitchenOff:"Kitchen closed until 10:00",q:"Search dishes and drinks",empty:"Nothing found",addrH:"Address",addr:"21 Karla Marksa St, Minsk",addrShort:"21 Karla Marksa St",hoursH:"Opening hours",hoursF:"Every day 10:00–23:00<br>Kitchen until 21:00",bookH:"Book a table",book:"Send us a DM on Instagram",demo:"Demo version. Prices in Belarusian roubles. Please check current prices and availability with our staff.",hint:"Tap “+” to add it to your order, then show the order to your waiter.",hintOff:"The kitchen is closed — this dish is available tomorrow from 10:00.",cur:"BYN",ask:"ask the barista",load:"Couldn't load the menu. Please refresh the page.",
-  my:"My order",pos:n=>n+(n==1?" item":" items"),show:"Show this screen to your waiter",total:"Total",extra:"+ items priced by the barista",clear:"Clear order",sure:"Clear for sure?",emptyCart:"Your order is empty. Tap “+” next to a dish or drink.",add:"Add",less:"Remove",back:"Back to menu",closedNote:"The kitchen is closed — kitchen dishes can be ordered from 10:00.",approx:"Calories and macros per serving are approximate estimates, not lab data.",approxShort:"approximate"}
+  my:"My order",pos:n=>n+(n==1?" item":" items"),show:"Show this screen to your waiter",total:"Total",extra:"+ items priced by the barista",clear:"Clear order",sure:"Clear for sure?",emptyCart:"Your order is empty. Tap “+” next to a dish or drink.",add:"Add",less:"Remove",back:"Back to menu",closedNote:"The kitchen is closed — kitchen dishes can be ordered from 10:00.",approx:"Calories and macros per serving are approximate estimates, not lab data.",approxShort:"approximate",secClosed:"The kitchen is closed now: it works 10:00–21:00 Minsk time. You can browse the dishes and order them once the kitchen opens. Coffee and drinks are available."}
 };
 let CATS=[],INDEX={},cart={},sheetKey=null;
 let lang="ru";try{lang=localStorage.getItem("vk-lang")||"ru"}catch(e){}
@@ -269,7 +270,7 @@ function render(){
     return`<div class="row pr${off?" off":""}${iq?" sel":""}"><button class="open" data-open="${ci}/${gi}/${ii}"><span class="n">${esc(n)}</span>${d?`<span class="d">${esc(d)}</span>`:""}<span class="w">${wk(it)}</span></button><span class="price${it.p==null&&!it.v?" ask":""}">${priceOf(it)}</span>${stOf(it,ii,k,iq)}</div>`}).join("")}</div>`:"";
    return head+tiles+list}).join("");
   if(!groups)return"";
-  return`<section id="${c.id}"><h2>${esc(c[lang])}</h2><p class="note">${c.note?esc(c.note[lang]):""}</p>${groups}</section>`}).join("");
+  return`<section id="${c.id}"><h2>${esc(c[lang])}</h2><p class="note">${c.note?esc(c.note[lang]):""}</p>${off?`<p class="closed">${t.secClosed}</p>`:""}${groups}</section>`}).join("");
  $("empty").style.display=shown||!CATS.length?"none":"block";
  $("cats").innerHTML=CATS.filter(c=>$(c.id)).map(c=>`<button data-go="${c.id}">${esc(c[lang])}</button>`).join("");
  const tt=totals();
