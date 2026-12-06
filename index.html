@@ -152,6 +152,24 @@ body.hascart{padding-bottom:84px}
 .clr{margin-top:22px;height:48px;width:100%;border-radius:24px;border:1px solid var(--line);background:none;color:var(--mute)}
 .clr.arm{border-color:var(--redh);color:#ffd9cf}
 .owarn{border:1px solid var(--redh);border-radius:12px;padding:10px 14px;color:#ffd9cf;font-size:14px}
+.chip.tbl{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:600}
+.fl{display:block;margin:18px 0 6px;font-size:14px;color:var(--ink)}
+.fi{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 14px;font:16px "Golos Text",sans-serif;resize:vertical}
+.fi:focus{outline:2px solid var(--gold);outline-offset:1px}
+.fh{margin-top:6px}
+.sendb{margin-top:18px;height:56px;width:100%;border-radius:28px;border:0;background:var(--red);color:#fff;font-size:17px;font-weight:600}
+.sendb[disabled]{opacity:.6}
+.nt{margin:18px 0 0;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;color:var(--mute);font-size:14px;line-height:1.45}
+.ok{margin:16px 0 6px;padding:14px 16px;border-radius:16px;background:rgba(148,171,155,.14);border:1px solid var(--sage)}
+.ok b{font-family:Oswald,sans-serif;font-size:22px;font-weight:500}.ok p{margin:6px 0 0;font-size:14px;line-height:1.45}.ok .dm{color:var(--mute);font-size:13px}
+.sent{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.sent.cx{opacity:.55}
+.sh{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.st{color:var(--gold);font-weight:500}.cx .st{color:var(--mute)}
+.sent p{margin:8px 0;font-size:14px;line-height:1.5}
+.sf{display:flex;justify-content:space-between;align-items:center}
+.cn{height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--mute);font-size:14px}
+.cn.arm{border-color:var(--redh);color:#ffd9cf}
 .oempty{color:var(--mute);padding:40px 0;text-align:center}
 </style>
 </head>
@@ -165,6 +183,7 @@ body.hascart{padding-bottom:84px}
     <div><h1>VIKING</h1><p class="tag" data-t="tag">Кафе · бар · кофе</p></div>
   </div>
   <div class="facts">
+    <span class="chip tbl" id="tablechip" hidden></span>
     <span class="chip" data-t="hours">Пн–Вс 10:00–23:00</span>
     <span class="chip" id="kitchen" data-t="kitchen">Кухня до 21:00</span>
     <a class="chip" href="https://yandex.by/maps/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9A%D0%B0%D1%80%D0%BB%D0%B0%20%D0%9C%D0%B0%D1%80%D0%BA%D1%81%D0%B0%2C%2021" target="_blank" rel="noopener" data-t="addrShort">Карла Маркса, 21</a>
@@ -213,17 +232,29 @@ body.hascart{padding-bottom:84px}
 <script>
 {
 const UI={
- ru:{tag:"Кафе · бар · кофе",hours:"Пн–Вс 10:00–23:00",kitchen:"Кухня до 21:00",kitchenOff:"Кухня закрыта до 10:00",q:"Найти блюдо или напиток",empty:"Ничего не нашлось",addrH:"Адрес",addr:"Минск, ул. Карла Маркса, 21",addrShort:"Карла Маркса, 21",hoursH:"Часы работы",hoursF:"Каждый день 10:00–23:00<br>Кухня до 21:00",bookH:"Бронь столика",book:"Напишите нам в директ Instagram",demo:"Демо-версия. Цены в белорусских рублях. Актуальные цены и наличие уточняйте у персонала.",hint:"Нажмите «+», чтобы добавить в заказ, а затем покажите заказ официанту.",hintOff:"Кухня уже закрыта — это блюдо можно заказать завтра с 10:00.",cur:"BYN",ask:"цена у бариста",load:"Не удалось загрузить меню. Обновите страницу.",
+ ru:{send:"Отправить заказ",sending:"Отправляем…",forTable:x=>"Заказ для: "+x,noTable:"Чтобы отправить заказ официанту, отсканируйте QR-код на столе или у барной стойки. Пока можно просто показать этот экран официанту.",name:"Ваше имя",nameHint:"Чтобы бармен понял, чей заказ",needName:"Введите имя, чтобы отправить заказ",comment:"Комментарий к заказу",commentPh:"Например: без лука, принести всё сразу",sentTitle:"Заказ отправлен",sentText:"Мы скоро его подтвердим. Хотите что-то ещё — добавьте и отправьте снова.",demoNote:"Демо-режим: заказ пока никуда не уходит.",mySent:"Отправленные заказы",stDraft:"Ждёт подтверждения",stCancel:"Отменён",cancel:"Отменить",cancelSure:"Точно отменить?",sendErr:"Не получилось отправить заказ. Проверьте интернет или покажите этот экран официанту.",myOrders:"Мои заказы",tables:{"stol-1":"Стол 1","stol-2":"Стол 2","stol-3":"Стол 3",bar:"Барная стойка"},tag:"Кафе · бар · кофе",hours:"Пн–Вс 10:00–23:00",kitchen:"Кухня до 21:00",kitchenOff:"Кухня закрыта до 10:00",q:"Найти блюдо или напиток",empty:"Ничего не нашлось",addrH:"Адрес",addr:"Минск, ул. Карла Маркса, 21",addrShort:"Карла Маркса, 21",hoursH:"Часы работы",hoursF:"Каждый день 10:00–23:00<br>Кухня до 21:00",bookH:"Бронь столика",book:"Напишите нам в директ Instagram",demo:"Демо-версия. Цены в белорусских рублях. Актуальные цены и наличие уточняйте у персонала.",hint:"Нажмите «+», чтобы добавить в заказ, а затем покажите заказ официанту.",hintOff:"Кухня уже закрыта — это блюдо можно заказать завтра с 10:00.",cur:"BYN",ask:"цена у бариста",load:"Не удалось загрузить меню. Обновите страницу.",
   my:"Мой заказ",pos:n=>n+" "+(n%10==1&&n%100!=11?"позиция":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"позиции":"позиций"),show:"Покажите этот экран официанту",total:"Итого",extra:"+ позиции с ценой у бариста",clear:"Очистить заказ",sure:"Точно очистить?",emptyCart:"Заказ пуст. Нажмите «+» у блюда или напитка.",add:"Добавить",less:"Убрать",back:"К меню",closedNote:"Кухня закрыта — блюда кухни можно будет заказать с 10:00.",approx:"КБЖУ на порцию — примерный расчёт, не лабораторные данные.",approxShort:"примерно",secClosed:"Кухня сейчас закрыта: она работает с 10:00 до 21:00 по Минску. Блюда можно посмотреть, а заказать — когда кухня откроется. Кофе и напитки доступны."},
- be:{tag:"Кавярня · бар · кава",hours:"Пн–Нд 10:00–23:00",kitchen:"Кухня да 21:00",kitchenOff:"Кухня зачынена да 10:00",q:"Знайсці страву або напой",empty:"Нічога не знойдзена",addrH:"Адрас",addr:"Мінск, вул. Карла Маркса, 21",addrShort:"Карла Маркса, 21",hoursH:"Гадзіны працы",hoursF:"Кожны дзень 10:00–23:00<br>Кухня да 21:00",bookH:"Браніраванне століка",book:"Напішыце нам у дырэкт Instagram",demo:"Дэма-версія. Цэны ў беларускіх рублях. Актуальныя цэны і наяўнасць удакладняйце ў персаналу.",hint:"Націсніце «+», каб дадаць у заказ, а потым пакажыце заказ афіцыянту.",hintOff:"Кухня ўжо зачынена — гэтую страву можна заказаць заўтра з 10:00.",cur:"BYN",ask:"цана ў барысты",load:"Не атрымалася загрузіць меню. Абнавіце старонку.",
+ be:{send:"Адправіць заказ",sending:"Адпраўляем…",forTable:x=>"Заказ для: "+x,noTable:"Каб адправіць заказ афіцыянту, адсканіруйце QR-код на стале або каля барнай стойкі. Пакуль можна проста паказаць гэты экран афіцыянту.",name:"Ваша імя",nameHint:"Каб бармен зразумеў, чый заказ",needName:"Увядзіце імя, каб адправіць заказ",comment:"Каментарый да заказу",commentPh:"Напрыклад: без цыбулі, прынесці ўсё адразу",sentTitle:"Заказ адпраўлены",sentText:"Мы хутка яго пацвердзім. Хочаце яшчэ нешта — дадайце і адпраўце зноў.",demoNote:"Дэма-рэжым: заказ пакуль нікуды не адпраўляецца.",mySent:"Адпраўленыя заказы",stDraft:"Чакае пацвярджэння",stCancel:"Адменены",cancel:"Адмяніць",cancelSure:"Сапраўды адмяніць?",sendErr:"Не атрымалася адправіць заказ. Праверце інтэрнэт або пакажыце гэты экран афіцыянту.",myOrders:"Мае заказы",tables:{"stol-1":"Стол 1","stol-2":"Стол 2","stol-3":"Стол 3",bar:"Барная стойка"},tag:"Кавярня · бар · кава",hours:"Пн–Нд 10:00–23:00",kitchen:"Кухня да 21:00",kitchenOff:"Кухня зачынена да 10:00",q:"Знайсці страву або напой",empty:"Нічога не знойдзена",addrH:"Адрас",addr:"Мінск, вул. Карла Маркса, 21",addrShort:"Карла Маркса, 21",hoursH:"Гадзіны працы",hoursF:"Кожны дзень 10:00–23:00<br>Кухня да 21:00",bookH:"Браніраванне століка",book:"Напішыце нам у дырэкт Instagram",demo:"Дэма-версія. Цэны ў беларускіх рублях. Актуальныя цэны і наяўнасць удакладняйце ў персаналу.",hint:"Націсніце «+», каб дадаць у заказ, а потым пакажыце заказ афіцыянту.",hintOff:"Кухня ўжо зачынена — гэтую страву можна заказаць заўтра з 10:00.",cur:"BYN",ask:"цана ў барысты",load:"Не атрымалася загрузіць меню. Абнавіце старонку.",
   my:"Мой заказ",pos:n=>n+" "+(n%10==1&&n%100!=11?"пазіцыя":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"пазіцыі":"пазіцый"),show:"Пакажыце гэты экран афіцыянту",total:"Разам",extra:"+ пазіцыі з цаной у барысты",clear:"Ачысціць заказ",sure:"Сапраўды ачысціць?",emptyCart:"Заказ пусты. Націсніце «+» каля стравы або напою.",add:"Дадаць",less:"Прыбраць",back:"Да меню",closedNote:"Кухня зачынена — стравы кухні можна будзе заказаць з 10:00.",approx:"Калорыі і БТВ на порцыю — прыблізны разлік, не лабараторныя даныя.",approxShort:"прыблізна",secClosed:"Кухня зараз зачынена: яна працуе з 10:00 да 21:00 па Мінску. Стравы можна паглядзець, а заказаць — калі кухня адкрыецца. Кава і напоі даступныя."},
- en:{tag:"Cafe · bar · coffee",hours:"Daily 10:00–23:00",kitchen:"Kitchen until 21:00",kitchenOff:"Kitchen closed until 10:00",q:"Search dishes and drinks",empty:"Nothing found",addrH:"Address",addr:"21 Karla Marksa St, Minsk",addrShort:"21 Karla Marksa St",hoursH:"Opening hours",hoursF:"Every day 10:00–23:00<br>Kitchen until 21:00",bookH:"Book a table",book:"Send us a DM on Instagram",demo:"Demo version. Prices in Belarusian roubles. Please check current prices and availability with our staff.",hint:"Tap “+” to add it to your order, then show the order to your waiter.",hintOff:"The kitchen is closed — this dish is available tomorrow from 10:00.",cur:"BYN",ask:"ask the barista",load:"Couldn't load the menu. Please refresh the page.",
+ en:{send:"Send order",sending:"Sending…",forTable:x=>"Order for: "+x,noTable:"To send your order to the waiter, scan the QR code on your table or at the bar. For now, you can just show this screen to your waiter.",name:"Your name",nameHint:"So the bartender knows whose order it is",needName:"Enter your name to send the order",comment:"Comment",commentPh:"E.g. no onion, bring everything at once",sentTitle:"Order sent",sentText:"We'll confirm it shortly. Want something else? Add it and send again.",demoNote:"Demo mode: the order isn't sent anywhere yet.",mySent:"Sent orders",stDraft:"Waiting for confirmation",stCancel:"Cancelled",cancel:"Cancel",cancelSure:"Cancel for sure?",sendErr:"Couldn't send the order. Check your connection or show this screen to your waiter.",myOrders:"My orders",tables:{"stol-1":"Table 1","stol-2":"Table 2","stol-3":"Table 3",bar:"Bar counter"},tag:"Cafe · bar · coffee",hours:"Daily 10:00–23:00",kitchen:"Kitchen until 21:00",kitchenOff:"Kitchen closed until 10:00",q:"Search dishes and drinks",empty:"Nothing found",addrH:"Address",addr:"21 Karla Marksa St, Minsk",addrShort:"21 Karla Marksa St",hoursH:"Opening hours",hoursF:"Every day 10:00–23:00<br>Kitchen until 21:00",bookH:"Book a table",book:"Send us a DM on Instagram",demo:"Demo version. Prices in Belarusian roubles. Please check current prices and availability with our staff.",hint:"Tap “+” to add it to your order, then show the order to your waiter.",hintOff:"The kitchen is closed — this dish is available tomorrow from 10:00.",cur:"BYN",ask:"ask the barista",load:"Couldn't load the menu. Please refresh the page.",
   my:"My order",pos:n=>n+(n==1?" item":" items"),show:"Show this screen to your waiter",total:"Total",extra:"+ items priced by the barista",clear:"Clear order",sure:"Clear for sure?",emptyCart:"Your order is empty. Tap “+” next to a dish or drink.",add:"Add",less:"Remove",back:"Back to menu",closedNote:"The kitchen is closed — kitchen dishes can be ordered from 10:00.",approx:"Calories and macros per serving are approximate estimates, not lab data.",approxShort:"approximate",secClosed:"The kitchen is closed now: it works 10:00–21:00 Minsk time. You can browse the dishes and order them once the kitchen opens. Coffee and drinks are available."}
 };
 let CATS=[],INDEX={},cart={},sheetKey=null;
 let lang="ru";try{lang=localStorage.getItem("vk-lang")||"ru"}catch(e){}
 if(!["ru","be","en"].includes(lang))lang="ru";
 try{cart=JSON.parse(localStorage.getItem("vk-cart")||"{}")||{}}catch(e){cart={}}
+// Адрес сервера-посредника для заказов. null — демо-режим: заказ сохраняется только на телефоне гостя.
+const ORDER_API=null;
+const TABLE_IDS=["stol-1","stol-2","stol-3","bar"];
+let table=null,sent=[],okShown=false,sending=false,errShown=false;
+try{sent=JSON.parse(localStorage.getItem("vk-sent")||"[]")||[]}catch(e){sent=[]}
+function detectTable(){const q=new URLSearchParams(location.search).get("t"),hh=location.hash.slice(1),id=[q,hh].find(x=>TABLE_IDS.includes(x));
+ if(id){table=id;try{localStorage.setItem("vk-table",JSON.stringify({id,ts:Date.now()}))}catch(e){}return}
+ try{const s=JSON.parse(localStorage.getItem("vk-table")||"null");if(s&&TABLE_IDS.includes(s.id)&&Date.now()-s.ts<6*3600e3)table=s.id}catch(e){}}
+detectTable();
+let guestId="";try{guestId=localStorage.getItem("vk-guest")||"";if(!guestId){guestId=Math.random().toString(36).slice(2,10);localStorage.setItem("vk-guest",guestId)}}catch(e){guestId=Math.random().toString(36).slice(2,10)}
+const saveSent=()=>{try{localStorage.setItem("vk-sent",JSON.stringify(sent.slice(-20)))}catch(e){}};
+const tName=()=>table?UI[lang].tables[table]:"";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const unit=w=>!w?"":lang==="en"?w.replace(/бокал/g,"glass").replace(/хлеб/g,"bread").replace(/сметана/g,"sour cream").replace(/мл/g,"ml").replace(/г/g,"g"):lang==="be"?w.replace(/бокал/g,"келіх").replace(/сметана/g,"смятана"):w;
@@ -280,8 +311,10 @@ function render(){
  $("empty").style.display=shown||!CATS.length?"none":"block";
  $("cats").innerHTML=CATS.filter(c=>$(c.id)).map(c=>`<button data-go="${c.id}">${esc(c[lang])}</button>`).join("");
  const tt=totals();
- $("cartbar").hidden=!tt.n;document.body.classList.toggle("hascart",!!tt.n);
- $("cartbar").innerHTML=`<span><b>${t.my}</b> · ${t.pos(tt.n)}</span><span class="price">${num(tt.sum)} ${t.cur}${tt.unk?" +":""}</span>`;
+ const live=sent.filter(o=>o.status==="draft").length,showBar=tt.n||live;
+ $("cartbar").hidden=!showBar;document.body.classList.toggle("hascart",!!showBar);
+ $("cartbar").innerHTML=tt.n?`<span><b>${t.my}</b> · ${t.pos(tt.n)}</span><span class="price">${num(tt.sum)} ${t.cur}${tt.unk?" +":""}</span>`:`<span><b>${t.myOrders}</b> · ${live}</span><span>›</span>`;
+ const tc=$("tablechip");tc.hidden=!table;tc.textContent=tName();
  spy();
 }
 function fillSheet(){const t=UI[lang],c=sheetKey.c,it=sheetKey.it,off=c.kitchen&&!kitchenOpen();
@@ -293,13 +326,37 @@ function fillSheet(){const t=UI[lang],c=sheetKey.c,it=sheetKey.it,off=c.kitchen&
  $("s-hint").textContent=off?t.hintOff:t.hint}
 function openSheet(path){const [ci,gi,ii]=path.split("/").map(Number),c=CATS[ci];sheetKey={c,it:c.groups[gi].items[ii]};fillSheet();
  $("sheet").classList.add("open");document.body.style.overflow="hidden";$("close").focus()}
-function renderOrder(){const t=UI[lang],tt=totals();$("o-title").textContent=t.my;$("o-show").textContent=t.show;$("o-back").textContent=t.back;
- if(!tt.n){$("o-list").innerHTML=`<p class="oempty">${t.emptyCart}</p>`;$("o-foot").innerHTML="";return}
+function lineOf(k){const e=INDEX[k],p=e.vi!=null?e.it.v[e.vi][1]:e.it.p;return{key:k,productId:e.it.bx||null,name:e.it.ru[0],variant:e.vi!=null?e.it.v[e.vi][0]:null,qty:cart[k],price:p}}
+function sentHtml(){const t=UI[lang],list=sent.filter(o=>o.table===table||!table).slice().reverse();if(!list.length)return"";
+ return`<h3 class="grp">${t.mySent}</h3>`+list.map(o=>{const tm=new Date(o.at).toLocaleTimeString(lang==="en"?"en-GB":"ru-RU",{hour:"2-digit",minute:"2-digit"});
+  const items=o.items.map(i=>{const e=INDEX[i.key];return`${i.qty}× ${esc(e?e.it[lang][0]:i.name)}${i.variant?` · ${unit(i.variant)}`:""}`}).join("<br>");
+  return`<div class="sent${o.status==="cancelled"?" cx":""}"><div class="sh"><span>${tm}${o.tableName?" · "+esc(o.tableName):""}</span><span class="st">${o.status==="cancelled"?t.stCancel:t.stDraft}</span></div><p>${items}</p><div class="sf"><span class="price">${num(o.sum)} ${t.cur}</span>${o.status==="draft"?`<button class="cn" data-cancel="${o.id}">${t.cancel}</button>`:""}</div></div>`}).join("")}
+function renderOrder(){const t=UI[lang],tt=totals();$("o-title").textContent=t.my;$("o-show").textContent=table?t.forTable(tName()):t.show;$("o-back").textContent=t.back;
+ const ok=okShown?`<div class="ok"><b>${t.sentTitle}</b><p>${t.sentText}</p>${ORDER_API?"":`<p class="dm">${t.demoNote}</p>`}</div>`:"";
+ const err=errShown?`<p class="owarn">${t.sendErr}</p>`:"";
+ if(!tt.n){$("o-list").innerHTML=ok+(sent.length?"":`<p class="oempty">${t.emptyCart}</p>`);$("o-foot").innerHTML=sentHtml();return}
  const closed=!kitchenOpen()&&Object.keys(cart).some(k=>INDEX[k]&&INDEX[k].c.kitchen);
- $("o-list").innerHTML=(closed?`<p class="owarn">${t.closedNote}</p>`:"")+CATS.map(c=>{const ks=Object.keys(cart).filter(k=>INDEX[k]&&INDEX[k].c===c);if(!ks.length)return"";
+ $("o-list").innerHTML=ok+err+(closed?`<p class="owarn">${t.closedNote}</p>`:"")+CATS.map(c=>{const ks=Object.keys(cart).filter(k=>INDEX[k]&&INDEX[k].c===c);if(!ks.length)return"";
   return`<h3 class="grp">${esc(c[lang])}</h3><div class="rows">${ks.map(k=>{const e=INDEX[k],p=e.vi!=null?e.it.v[e.vi][1]:e.it.p,n=cart[k];
    return`<div class="row ord"><span class="n"><b class="x">${n}×</b> ${esc(e.it[lang][0])}${e.vi!=null?`<span class="w"> · ${unit(e.it.v[e.vi][0])}</span>`:""}</span><span class="price">${p==null?"—":num(Math.round(p*n*100)/100)}</span>${stepper(k,false)}</div>`}).join("")}</div>`}).join("");
- $("o-foot").innerHTML=`<div class="otot"><span>${t.total}</span><span class="price">${num(tt.sum)} ${t.cur}</span></div>${tt.kcal?`<p class="gnote">≈ ${tt.kcal.toLocaleString({ru:"ru-RU",be:"be-BY",en:"en-GB"}[lang])} ${KC()} · ${t.approxShort}</p>`:""}${tt.unk?`<p class="gnote">${t.extra}</p>`:""}<button class="clr" id="o-clear">${t.clear}</button>`}
+ let nm="",cm="";try{nm=localStorage.getItem("vk-name")||""}catch(e){}
+ const form=table?`${table==="bar"?`<label class="fl" for="o-name">${t.name}</label><input id="o-name" class="fi" autocomplete="given-name" maxlength="40" value="${esc(nm)}"><p class="gnote fh">${t.nameHint}</p>`:""}<label class="fl" for="o-comment">${t.comment}</label><textarea id="o-comment" class="fi" rows="2" maxlength="300" placeholder="${t.commentPh}"></textarea><p class="owarn" id="o-need" hidden>${t.needName}</p><button class="sendb" id="o-send"${sending?" disabled":""}>${sending?t.sending:t.send}</button>`:`<p class="nt">${t.noTable}</p>`;
+ $("o-foot").innerHTML=`<div class="otot"><span>${t.total}</span><span class="price">${num(tt.sum)} ${t.cur}</span></div>${tt.kcal?`<p class="gnote">≈ ${tt.kcal.toLocaleString({ru:"ru-RU",be:"be-BY",en:"en-GB"}[lang])} ${KC()} · ${t.approxShort}</p>`:""}${tt.unk?`<p class="gnote">${t.extra}</p>`:""}${form}<button class="clr" id="o-clear">${t.clear}</button>${sentHtml()}`}
+async function sendOrder(){if(sending||!table)return;const t=UI[lang];
+ const nameEl=$("o-name"),name=nameEl?nameEl.value.trim():"";
+ if(table==="bar"&&!name){$("o-need").hidden=false;nameEl.focus();return}
+ if(nameEl)try{localStorage.setItem("vk-name",name)}catch(e){}
+ const comment=($("o-comment")||{}).value||"";const tt=totals();
+ const order={id:Date.now().toString(36)+guestId.slice(0,4),at:Date.now(),table,tableName:tName(),guest:{id:guestId,name},comment:comment.trim(),lang,items:Object.keys(cart).filter(k=>INDEX[k]).map(lineOf),sum:tt.sum,status:"draft"};
+ sending=true;errShown=false;renderOrder();
+ try{if(ORDER_API){const r=await fetch(ORDER_API+"/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(order)});if(!r.ok)throw new Error(r.status);const j=await r.json().catch(()=>({}));if(j.orderId)order.remoteId=j.orderId}
+  sent.push(order);saveSent();cart={};save();okShown=true}
+ catch(e){errShown=true}
+ sending=false;render();renderOrder();$("order").scrollTop=0}
+async function cancelOrder(id,btn){const o=sent.find(x=>x.id===id);if(!o)return;
+ if(!btn.dataset.arm){btn.dataset.arm=1;btn.textContent=UI[lang].cancelSure;btn.classList.add("arm");return}
+ try{if(ORDER_API){const r=await fetch(ORDER_API+"/orders/"+encodeURIComponent(o.remoteId||o.id)+"/cancel",{method:"POST"});if(!r.ok)throw new Error(r.status)}o.status="cancelled";saveSent()}catch(e){errShown=true}
+ render();renderOrder()}
 function setLang(l){lang=l;try{localStorage.setItem("vk-lang",l)}catch(e){}render();if(sheetKey)fillSheet();if($("order").classList.contains("open"))renderOrder()}
 for(const l of ["ru","be","en"])$("l-"+l).onclick=()=>setLang(l);
 $("q").oninput=()=>{$("qx").style.display=$("q").value?"block":"none";render()};
@@ -313,11 +370,14 @@ document.addEventListener("click",e=>{
  const a=e.target.closest("[data-add]"),s=e.target.closest("[data-sub]"),o=e.target.closest("[data-open]");
  if(a){change(a.dataset.add,1);return}if(s){change(s.dataset.sub,-1);return}
  if(o){openSheet(o.dataset.open);return}
+ if(e.target.id==="o-send"){sendOrder();return}
+ const cx=e.target.closest("[data-cancel]");if(cx){cancelOrder(cx.dataset.cancel,cx);return}
  if(e.target.id==="o-clear"){const b=e.target;if(b.dataset.arm){cart={};save();render();renderOrder()}else{b.dataset.arm=1;b.textContent=UI[lang].sure;b.classList.add("arm")}}});
-const shut=()=>{sheetKey=null;$("sheet").classList.remove("open");$("order").classList.remove("open");document.body.style.overflow=""};
+const shut=()=>{okShown=false;errShown=false;sheetKey=null;$("sheet").classList.remove("open");$("order").classList.remove("open");document.body.style.overflow=""};
 $("close").onclick=shut;$("scrim").onclick=shut;$("o-back").onclick=shut;
 $("cartbar").onclick=()=>{renderOrder();$("order").classList.add("open");document.body.style.overflow="hidden";$("o-back").focus()};
 addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+addEventListener("hashchange",()=>{detectTable();render()});
 render();
 fetch("menu.json").then(r=>r.json()).then(d=>{CATS=d;
  for(const c of CATS)for(const g of c.groups)for(const it of g.items){if(it.v)it.v.forEach((_,vi)=>INDEX[keyOf(c,it,vi)]={c,it,vi});else INDEX[keyOf(c,it)]={c,it,vi:null}}
